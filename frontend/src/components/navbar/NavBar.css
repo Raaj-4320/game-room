@@ -1,0 +1,340 @@
+
+
+/* ---------- Top bar ---------- */
+.top-bar{
+  background:#000;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  font-size:14px;
+  z-index:20;
+  position:relative;
+  font-family:"InterVariable","Inter",sans-serif;
+}
+.top-bar .social-icons i{
+    margin-right:10px;
+    cursor:pointer
+}
+
+.top-bar a{
+    color:#fff;
+    margin-left:15px;
+    text-decoration:none
+}
+
+.top-bar .top-text{
+    flex:1;
+    text-align:center;
+    font-family: "InterVariable","Inter",sans-serif;
+
+    font-size: medium;
+}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position: fixed;
+  /* top: 32px; */
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+  border-bottom: 1px solid rgba(23, 20, 54, 0.5);
+  font-family: "InterVariable","Inter",sans-serif;
+  font-size: large;
+
+  background: transparent;      /* no static bg */
+  overflow: hidden;             /* clip the shutter */
+}
+
+/* the shutter layer */
+.navbar::before{
+  content: "";
+  position: absolute;
+  inset: 0;                     /* cover whole navbar */
+  background: #242833;          /* your color */
+  transform: scaleY(0);         /* start collapsed */
+  transform-origin: bottom;     /* grow from bottom up */
+  transition: transform 260ms ease-in-out;
+  z-index: -1;                  /* sit behind the content */
+}
+
+
+/* hover: wipe up (bottom -> top) */
+.navbar:hover::before{
+  transform: scaleY(1);
+}
+
+/* optional: keep solid when mobile menu is open (if you add .is-open on <header>) */
+.navbar.is-open::before{
+  transform: scaleY(1);
+}
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .navbar::before{ transition: none; transform: scaleY(1); }
+}
+
+.logo{font-size:24px;font-weight:bold;letter-spacing:2px;color:#fff}
+
+.desktop-nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px
+}
+
+.desktop-nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600
+}
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:15px;color:#fff
+}
+
+.cart-btn{
+    border:1px solid #fff;
+    padding:5px 15px;
+    border-radius:25px;
+    background:transparent;
+    color:#fff;cursor:pointer
+}
+
+/* HOT / SALE */
+.sale-link{
+    display:flex;
+    align-items:center;
+    gap:8px;text-decoration:none
+}
+
+.hot-badge{
+    background:#00e676;
+    color:#000;
+    font-size:12px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:9999px;
+    text-transform:uppercase
+}
+
+.sale-text{
+    font-weight:700;
+    color:#fff;
+    text-transform:uppercase
+}
+
+/* Dropdown chevrons */
+svg{
+    vertical-align:top;
+    margin-left:.4rem;
+    transition:transform 200ms ease
+} /* faster */
+
+/* ---------- Hamburger (hidden on desktop) ---------- */
+.hamburger{
+    display:none;
+    width:36px;
+    height:28px;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    position:relative
+}
+
+.hamburger span{
+    position:absolute;
+    left:0;
+    right:0;
+    height:2px;
+    background:#fff;
+    border-radius:2px;
+    transition:transform .2s ease, 
+    top .2s ease,
+    opacity .2s ease
+}
+
+.hamburger span:nth-child(1){
+    top:4px
+}
+
+.hamburger span:nth-child(2){
+    top:13px
+}
+
+.hamburger span:nth-child(3){
+    top:22px
+}
+
+.hamburger.is-open span:nth-child(1){
+    top:13px;
+    transform:rotate(45deg)
+}
+
+.hamburger.is-open span:nth-child(2){
+    opacity:0
+}
+
+.hamburger.is-open span:nth-child(3){
+    top:13px;transform:rotate(-45deg)
+}
+
+.desktop-only{
+    display:inline-block
+}
+
+/* ---------- Mobile slideout ---------- */
+.backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  backdrop-filter:saturate(120%) blur(2px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  z-index:39;
+}
+
+
+.backdrop.show{
+    opacity:1;
+    pointer-events:auto
+}
+/* i888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888 */
+.mobile-menu{
+  position:fixed;
+  top:100px;
+  left:0;
+  /* height:calc(100vh - 72px); */
+  width:95%;
+  height: 100%;
+  background:#242833; 
+  border-right:1px solid rgba(255,255,255,.2);
+  transform:translateX(-105%);
+  /* transition:transform .25s ease; */
+  z-index:40;
+  padding:20px 18px 40px;
+  font-family:"InterVariable","Inter",sans-serif;
+
+}
+
+.mobile-menu.open{
+    transform:translateX(0)
+}
+
+.mobile-menu .close-menu{
+  position:absolute;
+  top:6px;
+  right:12px;
+  font-size:28px;
+  background:transparent;
+  border:0;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* stack with comfy spacing */
+.mobile-menu ul{
+  list-style:none;
+  margin: 8px 0 0;
+  padding: 0;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;                 /* space between list items */
+}
+
+/* turn each anchor into a big tappable row */
+.mobile-menu ul li a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-decoration:none;
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.2px;
+
+  /* vertical padding = top/bottom space */
+  padding: 14px 14px;     
+  border-radius: 10px;       /* rounded tile like screenshot */
+  transition: background-color .18s ease, color .18s ease;
+}
+
+/* hover/focus “tile” effect like your HOME example */
+.mobile-menu ul li a:hover,
+.mobile-menu ul li a:focus-visible{
+  background: rgba(255,255,255,0.06);   /* subtle slate highlight */
+  outline: none;
+}
+
+
+
+/* optional: ensure touch targets are never smaller than 44px */
+@media (hover: none){
+  .mobile-menu ul li a{ min-height: 44px; }
+}
+
+/* ---------- Responsive rules ---------- */
+@media (max-width: 900px){
+  .navbar{
+    padding:14px 16px
+}
+  /* center logo on mobile: take full width & absolute center */
+  .logo{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+  .desktop-nav{
+    display:none
+}          /* hide desktop menu */
+  .hamburger{
+    display:inline-block
+}    /* show hamburger */
+  .desktop-only{
+    display:none
+}         /* hide search/globe/user on mobile */
+  .cart-btn{
+    padding:6px 14px
+}
+}
+
+.alt-btn {
+  padding: 10px 22px;
+  margin: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid #ffffff;        /* initial border */
+  border-radius: 9999px;            /* pill */
+  cursor: pointer;
+  width: 70%;
+  /* keep total size fixed when border grows */
+
+  transition: border-width 0.25s ease;
+}
+
+.alt-btn:hover {
+  /* box-sizing: border-box; */
+  border: 1.8px solid #ffffff;        /* initial border */
+}
+
+.alt-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.mobile-menu-sidebar{
+  padding-top: 5px;
+  padding-left: 1%;
+}
+
+.ul-list-mobile{
+  padding-left: 5%;
+}

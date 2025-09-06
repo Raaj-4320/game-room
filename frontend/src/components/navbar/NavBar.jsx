@@ -1,22 +1,128 @@
 import { useState } from "react";
+import mouseImage from "../../assets/Images/mouse-mobile-menu.png";
+import headsetImage from "../../assets/Images/headphone-mobile-menu.png";
+import keyboardImage from "../../assets/Images/keyboard-mobile-menu.png";
+import vrsetImage from "../../assets/Images/VR-mobile-menu.png";
+import accessoriesImage from "../../assets/Images/controller-mobile-menu.png";
 import "./NavBar.css";
 
+const categoryImages = {
+  Mouse: mouseImage,
+  Headset: headsetImage,
+  Keyboard: keyboardImage,
+  "VR Sets": vrsetImage,
+  Accessories: accessoriesImage,
+  // Toys: icToys,
+};
+
+const categories = [
+  "Mouse",
+  "Headset",
+  "Keyboard",
+  "VR Sets",
+  "Accessories",
+  // "Toys",
+];
+
 export default function Navbar() {
+  // Mobile drawer
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hover, setHover] = useState(false);
-  const [hoverSupport, setHoverSupport] = useState(false);
+
+  // Desktop hover states (for chevrons)
+  const [catalogHover, setCatalogHover] = useState(false);
+  const [supportHover, setSupportHover] = useState(false);
+
+  // Mobile submenu (Catalog)
+  const [catalogOpenMobile, setCatalogOpenMobile] = useState(false);
+  const [categoryOpen, setcategoryOpen] = useState(false);
+
 
   return (
     <>
       {/* Top black bar */}
       <div className="top-bar">
-        <div className="social-icons">
-          <i className="fab fa-youtube"></i>
-          <i className="fab fa-instagram"></i>
-          <i className="fab fa-tiktok"></i>
-          <i className="fab fa-reddit"></i>
+        <div className="social-icons" aria-label="Social links">
+    <button class="social-icon" aria-label="Reddit">
+          
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 28 28"
+              width="20"
+              height="20"
+              fill="currentColor"
+              aria-label="Meta logo"
+            >
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M3.7758 16.5658C3.7758 12.3096 5.90391 7.86833 8.40213 7.86833C9.79004 7.86833 10.9004 8.70107 12.6584 11.1993C10.9929 13.79 9.97509 15.363 9.97509 15.363C7.75445 18.879 7.01423 19.6192 5.81139 19.6192C4.60854 19.7117 3.7758 18.6014 3.7758 16.5658ZM18.3025 14.9929L16.7295 12.4021C16.3594 11.7544 15.8968 11.1068 15.5267 10.5516C16.9146 8.42349 18.0249 7.31317 19.4128 7.31317C22.1886 7.31317 24.4093 11.4769 24.4093 16.6584C24.4093 18.6014 23.7616 19.7117 22.4662 19.7117C21.1708 19.7117 20.7082 18.879 18.3025 14.9929ZM14.3238 8.70107C12.2883 6.01779 10.5302 5 8.49466 5C4.23843 5 1 10.6441 1 16.5658C1 20.2669 2.75801 22.5801 5.71886 22.5801C7.84697 22.5801 9.3274 21.5623 12.1032 16.7509C12.1032 16.7509 13.2135 14.7153 14.0463 13.3274C14.3238 13.79 14.6014 14.2527 14.879 14.8078L16.1744 17.0285C18.6726 21.2847 20.0605 22.6726 22.5587 22.6726C25.427 22.6726 27 20.2669 27 16.4733C26.9075 10.1815 23.5765 5 19.5979 5C17.4698 5 15.8043 6.66548 14.3238 8.70107Z" />
+            </svg>
+    </button>
+    <button class="social-icon" aria-label="Reddit">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 28 28"
+              width="28"
+              height="28"
+              fill="currentColor"
+              aria-label="Instagram logo"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M9.04359 2.14728C7.09013 2.23542 5.39698 2.71301 4.02979 4.07442C2.65783 5.44299 2.18617 7.14285 2.09781 9.07599C2.04288 10.2826 1.7217 19.398 2.65306 21.7885C3.28113 23.4012 4.51813 24.6412 6.14561 25.2713C6.90503 25.5667 7.77193 25.7666 9.04359 25.825C19.6766 26.3062 23.6181 26.0442 25.2802 21.7885C25.5751 21.031 25.7781 20.1648 25.8343 18.8963C26.3202 8.23605 25.7555 5.92538 23.9023 4.07442C22.4324 2.60819 20.7034 1.61009 9.04359 2.14728ZM9.14148 23.6811C7.97728 23.6287 7.34564 23.4347 6.92414 23.2715C5.86383 22.8594 5.0674 22.0662 4.65784 21.0121C3.94858 19.1957 4.18382 10.5686 4.2471 9.17267C4.30919 7.80529 4.58621 6.55561 5.551 5.59083C6.74504 4.39973 8.28773 3.81599 18.7918 4.29005C20.1625 4.35198 21.4151 4.62843 22.3823 5.59083C23.5763 6.78191 24.1686 8.33648 23.6862 18.8002C23.6336 19.9615 23.439 20.5917 23.2754 21.0121C22.1948 23.7814 19.7088 24.1658 9.14148 23.6811ZM18.9076 7.62755C18.9076 8.41606 19.5488 9.05724 20.3405 9.05724C21.1321 9.05724 21.7745 8.41606 21.7745 7.62755C21.7745 6.83905 21.1321 6.19845 20.3405 6.19845C19.5488 6.19845 18.9076 6.83905 18.9076 7.62755ZM7.8352 13.9856C7.8352 17.3635 10.5803 20.1022 13.9666 20.1022C17.353 20.1022 20.0981 17.3635 20.0981 13.9856C20.0981 10.6076 17.353 7.87071 13.9666 7.87071C10.5803 7.87071 7.8352 10.6076 7.8352 13.9856ZM9.98687 13.9856C9.98687 11.794 11.7684 10.0158 13.9666 10.0158C16.1649 10.0158 17.9464 11.794 17.9464 13.9856C17.9464 16.1784 16.1649 17.957 13.9666 17.957C11.7684 17.957 9.98687 16.1784 9.98687 13.9856Z"
+              />
+            </svg>
+</button>
+    <button class="social-icon" aria-label="Reddit">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 28 28"
+              width="28"
+              height="28"
+              fill="currentColor"
+              aria-label="YouTube logo"
+            >
+              <path d="M4.68929 3H6.66796L7.9425 6.92194H8.06576L9.28127 3H11.2769L8.99049 8.74058V12.8129H7.0265V8.92321L4.68929 3ZM11.4847 7.22594C11.4847 6.65015 11.7213 6.19254 12.1948 5.85092C12.6677 5.50934 13.3034 5.33854 14.102 5.33854C14.8293 5.33854 15.425 5.51902 15.889 5.87886C16.3542 6.23869 16.5861 6.70168 16.5861 7.26891V11.1092C16.5861 11.7452 16.3579 12.2447 15.903 12.6067C15.4475 12.9687 14.8201 13.1502 14.0222 13.1502C13.2534 13.1502 12.6384 12.9633 12.1767 12.5895C11.7157 12.2157 11.4847 11.713 11.4847 11.0802V7.22594ZM13.2934 11.2198C13.2934 11.425 13.3554 11.5819 13.4809 11.6947C13.6061 11.8064 13.7846 11.8611 14.017 11.8611C14.2551 11.8611 14.4445 11.8053 14.5844 11.6914C14.7246 11.5765 14.795 11.4196 14.795 11.2198V7.17006C14.795 7.00783 14.723 6.87678 14.5801 6.7769C14.4373 6.67697 14.2495 6.62647 14.017 6.62647C13.8029 6.62647 13.6283 6.67697 13.4946 6.7769C13.3603 6.87678 13.2934 7.00783 13.2934 7.17006V11.2198ZM23.0142 5.4578V12.8935H21.2541V12.0728C20.9292 12.3757 20.5919 12.6056 20.2406 12.7646C19.8899 12.9214 19.5488 13.0009 19.219 13.0009C18.8119 13.0009 18.5047 12.8903 18.2984 12.669C18.0921 12.4476 17.989 12.1158 17.989 11.6732V5.4578H19.7497V11.1576C19.7497 11.3348 19.7867 11.4616 19.8603 11.541C19.9345 11.6195 20.0537 11.6592 20.2186 11.6592C20.3485 11.6592 20.5124 11.6066 20.7094 11.5024C20.9076 11.3982 21.0891 11.265 21.254 11.1028V5.4578H23.0142ZM21.3648 18.6179C21.2783 18.5223 21.1408 18.4729 20.9517 18.4729C20.7541 18.4729 20.6123 18.5223 20.5264 18.6179C20.4405 18.7146 20.3975 18.8747 20.3975 19.0981V19.5611H21.4942V19.0981C21.4942 18.8747 21.4512 18.7146 21.3648 18.6179ZM16.1629 22.1038C16.2574 22.1424 16.3573 22.1607 16.4626 22.1607C16.6151 22.1607 16.7258 22.1241 16.7978 22.0489C16.8697 21.9748 16.9052 21.8513 16.9052 21.6816V19.0046C16.9052 18.8242 16.8611 18.6878 16.7731 18.5943C16.6844 18.5008 16.555 18.4546 16.3874 18.4546C16.2988 18.4546 16.2113 18.4718 16.1247 18.5062C16.0383 18.5416 15.9529 18.5965 15.8686 18.6695V21.9157C15.9696 22.0038 16.0678 22.0661 16.1629 22.1038ZM24.3275 16.4362C24.3275 15.1472 23.0035 14.102 21.3718 14.102C19.044 14.0235 16.6619 13.9892 14.2318 13.9934C11.8024 13.9891 9.42037 14.0235 7.09177 14.102C5.46089 14.102 4.13692 15.1471 4.13692 16.4362C4.03889 17.4556 3.99644 18.4761 4.00023 19.4966C3.99649 20.5171 4.03889 21.5376 4.13692 22.5581C4.13692 23.8461 5.46089 24.8913 7.09177 24.8913C9.42037 24.9686 11.8024 25.003 14.2318 24.9998C16.6619 25.003 19.044 24.9686 21.3718 24.8913C23.0035 24.8913 24.3275 23.8461 24.3275 22.5581C24.4252 21.5376 24.4676 20.5171 24.4633 19.4966C24.4676 18.4761 24.4252 17.4556 24.3275 16.4362ZM8.43046 22.932V23.0093H7.0324V22.932V16.8262H5.586V16.7499V15.7767V15.7005H9.87716V15.7767V16.7499V16.8262H8.43046V22.932ZM13.4038 17.6737V22.932V23.0093H12.1625V22.932V22.4196C11.9332 22.6376 11.6955 22.802 11.4482 22.9159C11.2003 23.0286 10.9602 23.0856 10.7272 23.0856C10.4403 23.0856 10.2241 23.0061 10.0786 22.8481C9.93274 22.6892 9.85994 22.4507 9.85994 22.1327V22.0554V17.6737V17.5974H11.1018V17.6737V21.6869C11.1018 21.8126 11.1275 21.905 11.1793 21.9609C11.2317 22.0178 11.316 22.0457 11.4323 22.0457C11.5239 22.0457 11.6391 22.0081 11.7788 21.934C11.9179 21.8588 12.0457 21.7632 12.1625 21.6472V17.6737V17.5974H13.4038V17.6737ZM18.183 18.9445V21.8266V21.9039C18.183 22.2832 18.0857 22.5732 17.8914 22.7751C17.6969 22.9749 17.4154 23.0759 17.048 23.0759C16.8053 23.0759 16.5894 23.0372 16.3992 22.9599C16.2086 22.8815 16.0319 22.7611 15.8686 22.5989V22.9319V23.0093H14.6156V22.9319V15.7767V15.7004H15.8686V15.7767V18.0282C16.0362 17.8649 16.2134 17.7414 16.4014 17.6576C16.59 17.5727 16.7807 17.5298 16.9729 17.5298C17.365 17.5298 17.6658 17.6437 17.8725 17.8714C18.0793 18.0991 18.183 18.431 18.183 18.8672V18.9445ZM22.772 19.1078V20.3893V20.4667H20.3975V21.3958C20.3975 21.6762 20.4383 21.8707 20.52 21.9792C20.6021 22.0877 20.7418 22.1425 20.9394 22.1425C21.1451 22.1425 21.2896 22.0963 21.3718 22.0039C21.4534 21.9126 21.4942 21.7095 21.4942 21.3958V21.1026V21.0253H22.772V21.1026V21.4259V21.5033C22.772 22.05 22.6168 22.4615 22.3053 22.7386C21.9943 23.0158 21.5297 23.1533 20.9115 23.1533C20.3556 23.1533 19.9184 23.0061 19.5988 22.7129C19.2798 22.4196 19.1197 22.0157 19.1197 21.5033V21.4259V19.1078V19.0315C19.1197 18.5686 19.2953 18.1915 19.6456 17.8993C19.9963 17.6082 20.4502 17.4621 21.0055 17.4621C21.5738 17.4621 22.0098 17.5975 22.315 17.8671C22.619 18.1367 22.772 18.5256 22.772 19.0315V19.1078H22.772Z" />
+            </svg>
+</button>
+    <button class="social-icon" aria-label="Reddit">
+            <svg
+              class="icon icon-tiktok"
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              bis_size='{"x":144,"y":12,"w":20,"h":20,"abs_x":304,"abs_y":142}'
+            >
+              <path
+                d="M14.0409 3.01834C15.242 3 16.4342 3.00954 17.6257 3C17.6653 4.4901 18.2698 5.83125 19.2317 6.82465L19.2302 6.82318C20.2654 7.75569 21.6125 8.36023 23.0974 8.46295L23.118 8.46442V12.1592C21.7152 12.124 20.396 11.8004 19.2067 11.2443L19.2669 11.2693C18.6917 10.9927 18.2053 10.7087 17.7431 10.3918L17.7812 10.4167C17.7724 13.0939 17.79 15.7711 17.7629 18.4387C17.6873 19.7982 17.2354 21.0382 16.5105 22.0734L16.5252 22.0506C15.3131 23.7865 13.3498 24.9259 11.1172 24.9934H11.107C11.0167 24.9978 10.9103 25 10.8032 25C9.53396 25 8.34761 24.6464 7.3366 24.0323L7.36595 24.0492C5.52589 22.942 4.25663 21.0477 4.02186 18.8445L4.01892 18.8144C4.00058 18.3558 3.99178 17.8973 4.01012 17.4483C4.36962 13.942 7.30726 11.2296 10.8781 11.2296C11.2794 11.2296 11.6726 11.2641 12.0549 11.3294L12.0138 11.3236C12.0321 12.6801 11.9771 14.0374 11.9771 15.394C11.6668 15.2817 11.3087 15.2164 10.9353 15.2164C9.56478 15.2164 8.39897 16.0924 7.96757 17.3155L7.96096 17.3375C7.86338 17.6508 7.80689 18.011 7.80689 18.3837C7.80689 18.5348 7.81643 18.6845 7.83404 18.8313L7.83257 18.8136C8.07615 20.3147 9.36302 21.4475 10.9147 21.4475C10.9595 21.4475 11.0035 21.4468 11.0475 21.4446H11.0409C12.1143 21.4123 13.0461 20.8349 13.5728 19.9817L13.5802 19.9685C13.7761 19.6955 13.9103 19.3654 13.9551 19.0066L13.9558 18.9963C14.0475 17.3551 14.0109 15.7234 14.0197 14.0822C14.0285 10.3874 14.0109 6.70139 14.038 3.01614L14.0409 3.01834Z"
+                fill="currentColor"
+                bis_size='{"x":146,"y":14,"w":13,"h":15,"abs_x":306,"abs_y":144}'
+              ></path>
+            </svg>
+</button>
+    <button class="social-icon" aria-label="Reddit">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 28 28"
+              width="28"
+              height="28"
+              fill="currentColor"
+              aria-label="Reddit logo"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M17.6348 17.4971C16.7204 17.4971 15.9536 16.7463 15.9536 15.8201C15.9536 14.8927 16.7204 14.1174 17.6348 14.1174C18.548 14.1174 19.2884 14.8927 19.2884 15.8201C19.2884 16.7463 18.5492 17.4971 17.6348 17.4971ZM17.8676 20.5955C17.06 21.4134 15.794 21.8113 13.9988 21.8113C12.2024 21.8113 10.9376 21.4134 10.1312 20.5955C9.956 20.4178 9.956 20.1305 10.1312 19.9516C10.3052 19.7739 10.5896 19.7739 10.7648 19.9516C11.3948 20.5905 12.452 20.902 13.9988 20.902C15.5444 20.902 16.6028 20.5905 17.234 19.9516C17.408 19.7739 17.6924 19.7739 17.8676 19.9516C18.0428 20.1305 18.0428 20.4178 17.8676 20.5955ZM8.7104 15.8201C8.7104 14.8939 9.476 14.1174 10.3892 14.1174C11.3024 14.1174 12.0428 14.8939 12.0428 15.8201C12.0428 16.7463 11.3024 17.4971 10.3892 17.4971C9.476 17.4971 8.7104 16.7463 8.7104 15.8201ZM26 13.9762C26 12.4561 24.7808 11.2193 23.282 11.2193C22.5908 11.2193 21.9392 11.4808 21.44 11.9494C19.646 10.7652 17.2436 9.99978 14.5832 9.89512L16.0508 5.35234L19.9052 6.27227C19.9064 7.52339 20.9096 8.53984 22.1432 8.53984C23.3768 8.53984 24.3812 7.52104 24.3812 6.26992C24.3812 5.0188 23.3768 4 22.1432 4C21.2192 4 20.426 4.56929 20.084 5.38105C19.2536 5.18267 16.2848 4.47318 15.4544 4.2748L13.6424 9.88574C10.8812 9.93807 8.3792 10.6997 6.518 11.9119C6.0248 11.4677 5.3864 11.2193 4.7168 11.2193C3.2192 11.2193 2 12.4561 2 13.9762C2 14.9413 2.4968 15.8257 3.2912 16.3223C2.5676 20.6574 7.604 24.4 13.9496 24.4C20.2688 24.4 25.2884 20.6905 24.6188 16.3773C25.4684 15.8942 26 14.9887 26 13.9762Z"
+              />
+            </svg>
+</button>
         </div>
+
         <div className="top-text">🎧 Welcome to our store</div>
+
         <div className="top-links">
           <a href="#">Faqs</a>
           <a href="#">Contact us</a>
@@ -24,12 +130,15 @@ export default function Navbar() {
       </div>
 
       {/* Navbar */}
-      <header className="navbar">
+      <header className={`navbar ${menuOpen ? "is-open" : ""}`}>
         {/* Hamburger (mobile) */}
         <button
-          aria-label="Open menu"
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           className={`hamburger ${menuOpen ? "is-open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((v) => !v)}
         >
           <span />
           <span />
@@ -40,43 +149,38 @@ export default function Navbar() {
         <div className="logo">VORTEX</div>
 
         {/* Desktop nav */}
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Primary">
           <ul>
             <li>
               <a href="#">HOME</a>
             </li>
 
             <li
-              className="has-dropdown"
-              onMouseEnter={() => setHover(true)}
-              onMouseLeave={() => setHover(false)}
-            >
-              <a href="#">
-                CATALOG
-                {hover ? (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    fill="white"
-                    viewBox="0 0 16 16"
-                  >
-                    <path d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z" />
-                  </svg>
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    fill="white"
-                    viewBox="0 0 16 16"
-                  >
-                    <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
-                  </svg>
-                )}
-              </a>
-            </li>
-
+  className="has-dropdown"
+  onMouseEnter={() => setCatalogHover(true)}
+  onMouseLeave={() => setCatalogHover(false)}
+>
+  <a
+    href="#"
+    aria-haspopup="true"
+    aria-expanded={catalogHover}
+  >
+    CATALOG
+    <svg
+      className="chev"
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+      fill="white"
+    >
+      {/* single down chevron; we just rotate it when open */}
+      <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+    </svg>
+  </a>
+</li>
             <li>
               <a href="#" className="sale-link">
                 <span className="hot-badge">HOT</span>
@@ -88,73 +192,185 @@ export default function Navbar() {
               <a href="#">BLOG</a>
             </li>
 
-            <li
-              className="has-dropdown"
-              onMouseEnter={() => setHoverSupport(true)}
-              onMouseLeave={() => setHoverSupport(false)}
-            >
-              <a href="#">
-                SUPPORT
-                {hoverSupport ? (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    fill="white"
-                    viewBox="0 0 16 16"
-                  >
-                    <path d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z" />
-                  </svg>
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    fill="white"
-                    viewBox="0 0 16 16"
-                  >
-                    <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
-                  </svg>
-                )}
-              </a>
-            </li>
+           <li
+  className="has-dropdown"
+  onMouseEnter={() => setSupportHover(true)}
+  onMouseLeave={() => setSupportHover(false)}
+>
+  <a
+    href="#"
+    aria-haspopup="true"
+    aria-expanded={supportHover}
+  >
+    CATALOG
+    <svg
+      className="chev"
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+      fill="white"
+    >
+      {/* single down chevron; we just rotate it when open */}
+      <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+    </svg>
+  </a>
+</li>
+
           </ul>
         </nav>
 
         {/* Right-side icons */}
         <div className="nav-icons">
-          <i className="fas fa-search desktop-only"></i>
-          <i className="fas fa-globe desktop-only"></i>
-          <i className="fas fa-user desktop-only"></i>
-          <button className="cart-btn">$0.00</button>
+          <i className="fas fa-search desktop-only" aria-hidden="true"></i>
+          <i className="fas fa-globe desktop-only" aria-hidden="true"></i>
+          <i className="fas fa-user desktop-only" aria-hidden="true"></i>
+          <button type="button" className="cart-btn">
+            $0.00
+          </button>
         </div>
       </header>
 
+      {/* Mobile drawer */}
       <aside
+        id="mobile-menu"
         className={`mobile-menu ${menuOpen ? "open" : ""}`}
         aria-hidden={!menuOpen}
       >
-        <div>
-          <div className="mobile-menu-sidebar">
-            <div className="login-button-sidemenu">
-              <button className="alt-btn">Alternative</button>
-            </div>
-            <div className="ul-list-mobile">
-            <ul>
-  <li><a href="#">HOME</a></li>
-  <li><a href="#">CATALOG</a></li>
-  <li>
-    <a href="#" className="sale-link">
-      <span className="sale-text">SALE</span>
-      <span className="hot-badge">HOT</span>
-    </a>
-  </li>
-  <li><a href="#">BLOG</a></li>
-  <li><a href="#">SUPPORT</a></li>
-</ul>
+        <div className="mobile-menu-sidebar">
+          <div className="login-button-sidemenu">
+            <button type="button" className="alt-btn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="login-bold-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 28 28"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M17.7864 8.26087V10.3478C17.7864 12.7106 15.8673 14.6261 13.5 14.6261C11.1327 14.6261 9.21364 12.7106 9.21364 10.3478V8.26087C9.21364 5.89805 11.1327 3.98261 13.5 3.98261C15.8673 3.98261 17.7864 5.89805 17.7864 8.26087ZM7.22727 8.26087C7.22727 4.80309 10.0357 2 13.5 2C16.9643 2 19.7727 4.80309 19.7727 8.26087V10.3478C19.7727 13.8056 16.9643 16.6087 13.5 16.6087C10.0357 16.6087 7.22727 13.8056 7.22727 10.3478V8.26087ZM3.98636 21.8261C3.98636 20.6159 4.9693 19.6348 6.18182 19.6348H20.8182C22.0307 19.6348 23.0136 20.6159 23.0136 21.8261V22.9739C23.0136 23.5502 22.5456 24.0174 21.9682 24.0174H5.03182C4.45443 24.0174 3.98636 23.5502 3.98636 22.9739V21.8261ZM2 21.8261C2 19.5209 3.87226 17.6522 6.18182 17.6522H20.8182C23.1277 17.6522 25 19.5209 25 21.8261V24.9565C25 25.5328 24.5319 26 23.9545 26H3.04545C2.46807 26 2 25.5328 2 24.9565V21.8261Z"
+                  fill="currentColor"
+                />
+              </svg>
+              Log in
+            </button>
 
-            </div>
+            <button
+              type="button"
+              className="search-alt-btn"
+              aria-label="Search"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 28 28"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12.6667 6C16.3485 6 19.3333 8.98477 19.3333 12.6667M20.2117 20.2065L26 26M23.3333 12.6667C23.3333 18.5577 18.5577 23.3333 12.6667 23.3333C6.77563 23.3333 2 18.5577 2 12.6667C2 6.77563 6.77563 2 12.6667 2C18.5577 2 23.3333 6.77563 23.3333 12.6667Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
+
+          <nav className="ul-list-mobile" aria-label="Mobile">
+            <ul style={{paddingLeft: "0"}}>
+              <li>
+                <a href="#">HOME</a>
+              </li>
+
+              {/* Mobile CATALOG with collapsible submenu */}
+              <li>
+                <button
+                  type="button"
+                  className="mobile-parent"
+                  aria-expanded={catalogOpenMobile}
+                  aria-controls="mobile-catalog-submenu"
+                  onClick={() => setCatalogOpenMobile((v) => !v)}
+                >
+                  CATALOG
+                  <svg
+                    className="chev"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                  >
+                    <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                  </svg>
+                </button>
+
+                {catalogOpenMobile && (
+                  <ul
+                    id="mobile-catalog-submenu"
+                    className="mobile-submenu"
+                    style={{ paddingLeft: "10px" }}
+                  >
+                    {categories.map((c) => (
+                      <li className="submenu-category" key={c}>
+                        <a 
+                          onClick={() => setcategoryOpen((v) => !v)}
+
+                        href="#">
+                          <img
+                            src={categoryImages[c]}
+                            alt="" // decorative; text label is next to it
+                            aria-hidden="true"
+                            className="icon-img"
+                            width="10"
+                            height="10"
+                            loading="lazy"
+                          />
+                          <span>{c}</span>
+                  <svg
+                    className="chev-subcategory"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="white"
+                  >
+                    <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                  </svg>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+              </li>
+
+              <li>
+                <a href="#" className="sale-link">
+                  <span className="sale-text">SALE</span>
+                  <span className="hot-badge">HOT</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="#">BLOG</a>
+              </li>
+              <li>
+                <a href="#">SUPPORT</a>
+              </li>
+            </ul>
+          </nav>
         </div>
       </aside>
     </>
